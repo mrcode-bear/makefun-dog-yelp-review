@@ -1,12 +1,19 @@
 // Your Dog's One-Line Yelp Review of Living With You
-// Entry for make.fun bounty u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde.
-// Writes exactly one text (at most 199 characters) to /output/entry.txt.
-// The text is the whole entry: no trailing newline, so the file's
-// character count is exactly the text's length.
+// Entry for make.fun bounty u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  "★★★★☆ — The human feeds me at 6 a.m. sharp, then eats my slipper. Docked one star for the vacuum; I keep coming back for the couch naps.";
+const entry =
+  "★★☆☆☆ Great snacks and belly rubs, but the human keeps leaving for 'work' and acts shocked when I redecorate the trash.";
 
+function validate(text: string): void {
+  if (!text.trim()) throw new Error("entry must not be empty");
+  if (text.includes("\n")) throw new Error("entry must be one line");
+  if ([...text].length > 199) throw new Error(`entry is ${[...text].length} chars, limit is 199`);
+}
+
+// Improvement: count Unicode code points so the star rating is measured fairly.
+validate(entry.trim());
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, "utf8");
+writeFileSync("/output/entry.txt", entry + "\n", "utf8");
+console.log(entry);
+console.log(`(${[...entry].length}/199 chars)`);
